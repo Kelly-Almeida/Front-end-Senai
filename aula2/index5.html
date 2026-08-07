@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMC</title>
+</head>
+<body>
+    <script>
+        let peso = parseFloat(prompt("Digite o seu peso: "))
+
+        let altura = parseFloat(prompt("Digite a sua altura: "))
+
+        let imc = (peso/ (altura**2)).toFixed(2)
+
+        document.write(`Seu imc é de ${imc} (`)
+        let mesn
+
+
+        if (imc <= 18.4){
+            mesn = "Abaixo do peso"
+        }else if (imc <= 24.9){
+            mesn = "Peso ideal"
+        }else if(imc <= 29.9){
+            mesn = "Levemente acima do peso"
+        }else if (imc <= 34.9){
+            mesn = "Obesidade grau I"
+        }else if (imc <= 39.9){
+            mesn = "Obesidade grau II"
+        }else{
+            mesn = "Obesidade III"
+        }
+
+       
+
+        document.write(`${mesn})`)
+    </script>
+</body>
+</html>
