@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        form{
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+
+    <script>
+        
+        async function buscar() {
+            const cep = document.getElementById("cep")
+            const estado = document.getElementById("estado")
+            const cidade = document.getElementById("cidade")
+            const bairro = document.getElementById("bairro")
+            const logradouro = document.getElementById("logradouro")
+
+            if(estado.value.length !== 2){
+                alert('Escolha um estado!!')
+                return;
+            }
+
+            if(cidade.value.trim().length == 0){
+                alert("Digite o nome de uma cidade!")
+                return;
+            }
+
+            if(logradouro.value.trim().length < 3){
+                alert("Digite um logradouro");
+                return;
+            }
+
+            try{
+                const url = encodeURI(`http://viacep.com.br/ws/${estado.value}/${cidade.value.trim()}/${logradouro.value.trim()}/json/`);
+                const resp = await fetch(url)
+                const dados =await resp.json()
+
+                if(!dados || dados.length == 0 || dados.erro){
+                    alert("CEP não encontrado!")
+                    limparForm();
+                    return;
+                }
+                const primResultado = dados[0]
+
+                logradouro.value = primResultado.logradouro
+                bairro.value = primResultado.bairro
+                cidade.value = primResultado.localidade
+                estado.value = primResultado.uf
+
+                cep.innerHTML = `CEP ${primResultado.cep}`
+            }catch(erro){
+                console.error('Erro na requisição: ', erro);
+                alert('Não foi possível buscar o CEP. Verifique sua conexão.');
+                return;
+            }
+        }
+
+        function limparForm(){
+            document.getElementById("cep").value = " "
+            document.getElementById("estado").value = '#'
+            document.getElementById("cidade").value = " "
+            document.getElementById("bairro").value = " "
+            document.getElementById("logradouro").value = " "
+
+        }
+
+    </script>
+</head>
+<body>
+    <h1>Busca CEP</h1>
+    <select name="" id="estado">
+        <option value="#">Selecione o estado</option>
+        <option value="SP">São Paulo</option>
+        <option value="RJ">Rio de Janeiro</option>
+    </select>
+
+    <label for="cidade">Cidade: </label>
+    <input type="text" id="cidade">
+
+    <label for="bairro">Bairro: </label>
+    <input type="text" id="bairro">
+
+    <label for="logradouro">Logradouro: </label>
+    <input type="text" id="logradouro">
+
+    <button onclick="buscar()">Buscar</button>
+
+    <div id="cep"></div>
+
+</body>
+</html>

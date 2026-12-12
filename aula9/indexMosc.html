@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+
+    <style>
+        html{
+            cursor:  url("image-removebg-preview(1).png") 50 60, auto;
+        }
+
+        @font-face {
+            font-family: "StoryScript";
+            src: url("StoryScript-Regular.ttf");
+        }
+
+        :root{
+            --azul: rgb(0, 0, 109);
+        }
+
+
+        body{
+            
+            background-image: url('interior-do-quarto-do-sotao-a-noite_107791-25372.avif');
+            background-repeat: no-repeat;
+            background-size:cover;
+            background-position: center;
+
+            height: 99vh;
+            overflow: hidden;
+            margin: 0;
+
+            text-align: center;
+
+            display: flex;
+            align-items: center;
+
+        }
+
+        #inicio{
+            background-color: rgba(0, 255, 255, 0.79);
+
+            width: 40vw;
+            height: 42vh;
+            margin: auto;
+
+            border-radius: 30px;
+
+            font-size: 28pt;
+            color: var(--azul);
+            font-family: "StoryScript";
+            
+        }
+
+        .campos{
+            width: 10vw;
+            height: 5vh;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20pt;
+            border: none;
+            background-color: var(--azul) ;
+            color: white;
+
+            font-family: "StoryScript";
+            transition: transform 1s ease-in-out;
+            
+        }
+
+        #btns{
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        #placar{
+            position: absolute;
+            background-color: var(--azul);
+            color: white;
+            font-family: "StoryScript";
+            font-size: 30pt;
+
+            left: 35%;
+            top: -1%;
+            width: 500px;
+            height: 100px;
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+        }
+    
+
+    </style>
+
+    <script>
+        let mortos = 0, vidas = 3;
+        let dif
+
+        function dificuldade(){
+            let nivel = document.getElementById("dificuldade").value 
+            
+
+            switch (parseInt(nivel)){
+                case 1:
+                    return [2000, 10]
+                case 2:
+                    return [1500, 10]
+                case 3:
+                    return [1000, 15]
+            }
+        }
+
+        function init(){
+
+            dif = dificuldade()
+
+            alert(dif)
+
+            let body = document.getElementById("tela")
+
+            let placar = document.createElement("div")
+            placar.innerText = "Placar"
+            placar.id = "placar"
+
+
+            body.append(placar)
+
+            let div = document.getElementById("inicio")
+            div.style.display = "none"
+
+
+            mortos = 0
+            vidas = 3
+
+                setInterval(()=>{
+                    placar.innerText = `${mortos} ☠ ${vidas} ❤️ `
+                    
+                    verificar()
+
+
+                    /*Mosquito*/
+                    let tamanho = Math.random() * 150 + 100;
+
+                    let perni = document.createElement("img")
+                    perni.src = "perni-removebg-preview.png"
+                    perni.width = tamanho
+
+                    
+
+                    let posiY  = Math.random() * (window.innerHeight - tamanho - 300)
+                    let posiX = Math.random() * (window.innerWidth - tamanho - 100)
+
+                    perni.style.position = "absolute"
+                    perni.style.top = `${posiY}px`
+                    perni.style.left = `${posiX}px`
+
+
+                    body.append(perni)
+                    
+
+                    let tempoFuga = setTimeout(() => {
+                        vidas--;
+                        
+                        perni.remove();
+                        placar.innerText = `${mortos} ☠ ${vidas} ❤️ `;
+                        verificar()
+                    }, dif[0]);
+
+
+                perni.addEventListener('click', function() {
+                    clearTimeout(tempoFuga); 
+                    perni.remove();
+                    mortos++;
+                    placar.innerText = `${mortos} ☠ ${vidas} ❤️ `;
+                    verificar()
+                });
+                }, dif[0])
+
+
+        }
+
+        function matar(id){
+            document.getElementById(id).style.display = "none"
+
+            alert("ok")
+        }
+
+        function verificar(){
+            if (mortos >= dif[1]){
+                window.location.href = 'vitoria.html'
+                return
+            }
+            
+            if (vidas == 0){
+                window.location.href = 'derota.html'
+                return
+            }
+
+            return
+        }
+
+
+
+    </script>
+</head>
+<body id="tela">
+    
+    <div id="inicio">
+        <h1>Bem-vindo ao mate o pernilongo</h1>
+
+
+        <div id="btns">
+            <select id="dificuldade" class="campos">
+                <option value="1">Fácil</option>
+                <option value="2">Médio</option>
+                <option value="3">Dícil</option>
+            </select>
+
+            <button id="btnInit" class="campos" onclick="init()">Iniciar</button>
+
+
+        </div>
+        
+    </div>
+
+
+</body>
+</html>

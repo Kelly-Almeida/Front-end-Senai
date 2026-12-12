@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .container{
+            border: 1px solid black;
+        }
+
+
+        #tarefas{
+            width: 50vw;
+        }
+
+        .caixa{
+            display: flex;
+        }
+
+        #ops{
+            width: 20vw;
+            text-align: center;
+        }
+
+        .opcoes{
+            border: 1px solid black;
+        }
+    </style>
+
+    <script>
+        var tarefas = [];
+
+        function create(){
+            let tarefa = prompt("Digite a tarefa: ");
+
+            tarefas.push(tarefa)
+
+            console.log(tarefas)
+
+            
+
+            mostrar()
+        }
+
+        function deletar(){
+            tarefas = [];
+            limpar()
+        }
+
+        function limpar(){
+            let quadroTarefas = document.getElementById("tarefas")
+
+            quadroTarefas.innerHTML = ' '
+        }
+
+        function excluirId(){
+            let id = prompt("Digite o ID: ");
+        
+            if ((id-1) > tarefas.length){
+                alert("Id não existe!!")
+                return
+            }
+
+            tarefas.pop(id-1)
+
+            mostrar()
+
+        }
+
+        function mostrar(){
+            let quadroTarefas = document.getElementById("tarefas")
+            limpar()
+
+            tarefas.forEach(t => {
+                quadroTarefas.innerHTML += `<li>${t}</li>`
+            })
+        }
+
+        function editar(){
+            let idEscol = prompt("Digite o ID da tarefa a ser editada");
+            idEscol--;
+
+            let novaTarefa = prompt("Digite a tarefa novamente: ")
+
+            tarefas.splice(idEscol, 1, novaTarefa)
+
+            mostrar()
+        }
+    </script>
+
+</head>
+<body>
+    <h1>Tarefas</h1>
+    <div class="caixa">
+        <div  class="container">
+            <ol id="tarefas">
+                
+            </ol>
+
+        </div>
+        <div id="ops" class="container">
+
+            <div class="opcoes" onclick="create()">Adicionar</div>
+            <div class="opcoes" onclick="editar()">Editar</div>
+            <div class="opcoes" onclick="deletar()">Excluir todos</div>
+            <div class="opcoes" onclick="excluirId()">Excluir por ID</div>
+
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilo.css">
+<script>
+    let a = 0
+    let b = 0
+    let c = 0
+
+    function correr(){
+        let cont = Math.floor(Math.random() * 3) + 1;
+     
+        switch(cont){
+            case 1:
+                a += 100
+                document.getElementById('car1').style.left = a+"px"
+             
+                break
+            case 2:
+                b += 100
+                document.getElementById('car2').style.left = b+"px"
+                 
+                break
+            case 3:
+                c += 100
+                document.getElementById('car3').style.left = c+"px"
+                 
+                break
+
+        }
+    }
+</script>
+
+
+</head>
+<body>
+    <div>
+        <button onclick="correr()">Rodar</button>
+    </div>
+    <div id="pista">
+        <div id="carro1">
+            <div id="car1">
+                1
+            </div>    
+        </div>
+        <div id="carro2">
+            <div id="car2">
+                2
+            </div>
+           
+        </div>
+        <div id="carro3">
+            <div id="car3">
+             3
+            </div>
+           
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+</head>
+<body onload="carregar()" id="body">
+    <h1>Gráficos</h1>
+
+    <title>Document</title>
+    <canvas id="canvas"  style="width: 100%;max-width: 600px;">
+    </canvas>
+
+    <title>Pizza</title>
+    <canvas id="canvas2" style="width: 100%; max-width: 600px;"></canvas>
+
+    <title>Teste Fire</title>
+    <canvas id="canvas3" style="width: 100%; max-width: 600px;"></canvas>
+
+
+    <script>
+        const xValues = ["Italia", "França", "Espanha", "EUA", "Argentina"];
+        const yValues = [55, 49, 44, 24, 50];
+        const barColors = ["red", "green","blue","orange","brown"];
+
+        new Chart("canvas",{
+            type: "bar",
+            data: {
+                labels: xValues,
+                datasets: [{
+                    backgroundColor: barColors,
+                    data: yValues
+                }]
+            },
+            options:{
+                legend:{display:false},
+                title:{
+                    display: true,
+                    text: "Produção 2021"
+                }
+            }
+        })
+
+        const xValues2 = ["Minas Gerais", "São Paulo", "Bahia"]
+        const yValue2 = [55, 49, 24]
+
+
+        new Chart("canvas2", {
+            type: "pie",
+            data:{
+                labels: xValues2,
+                datasets:[{
+                    backgroundColor: barColors,
+                    data: yValue2
+                }]
+            },
+            options:{
+                legend: {display:false},
+                title:{
+                    display: true,
+                    text: "Estado"
+                }
+            }
+        })
+
+    
+        async function carregar() {
+            try{
+                const url = "https://aulacanvas-be5a8-default-rtdb.firebaseio.com/estatisticas.json"
+                const resp = await fetch(url)
+                const json = await resp.json()
+
+                if(json){
+                    console.log(json)
+                }
+
+                grafico(json)
+                grafPie(json)
+
+            }catch{
+                console.log("Erro no endPoint")
+            }
+        }
+
+        function grafico(json){
+
+            const yValues3 = Object.keys(json.linguagens)
+            const xValues3 = Object.values(json.linguagens)
+
+                    new Chart("canvas3", {
+                    type: "bar",
+                    data:{
+                        labels: yValues3,
+                        datasets:[{
+                            backgroundColor: barColors,
+                            data: xValues3
+                        }]
+                    },
+                    options:{
+                        legend: {display:false},
+                        title:{
+                            display: true,
+                            text: "Linguagens"
+                        }
+                    }
+                })
+        }
+
+        function grafPie(json){
+            const y = Object.key(json.mercado)
+            const x = Object.values(json.mercado)
+
+            let body = document.getElementById("body")
+            let canvas = document.createElement("canvas")
+            canvas.id = "canvas4"
+
+            body.append(canvas)
+
+            new Chart("canvas4", {
+                type: "pie",
+                data:{
+                    labels: y,
+                    datasets:[{
+                        backgroundColor: barColors,
+                        data: x
+                    }]
+                },
+                options:{
+                    legend: {display:false},
+                    title:{
+                        display: true,
+                        text: "Mercado"
+                    }
+                }
+            })
+        }
+        
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .container{
+            border: 1px solid black;
+        }
+
+
+        #tarefas{
+            width: 50vw;
+        }
+
+        .caixa{
+            display: flex;
+        }
+
+        #ops{
+            width: 20vw;
+            text-align: center;
+        }
+
+        .opcoes{
+            border: 1px solid black;
+        }
+    </style>
+
+    <script>
+        var semana = [
+            {
+                dia: "segunda",
+                tarefas: []
+            },
+            {
+                dia: "terca",
+                tarefas: []
+            },
+            {
+                dia: "quarta",
+                tarefas: []
+            },
+            {
+                dia: "quinta",
+                tarefas: []
+            },
+            {
+                dia: "sexta",
+                tarefas: []
+            },
+            {
+                dia: "sabado",
+                tarefas: []
+            },
+            {
+                dia: "domingo",
+                tarefas: []
+            }
+        ]
+
+
+        function inserir(){
+            let dia = parseInt(prompt("SELECIONE\n1- SEGUNDA-FEIRA\n2- TERCA-FEIRA\n3 - TERÇA-FEIRA\n4- QUARTA-FEIRA\n5 - QUINTA-FEIRA\n6- SEXTA-FEIRA\n7 -SÁBADO\n8 - DOMINGO\n Digite o dia da tarefa: "))
+
+
+            let diaSemana;
+            switch (dia){
+                case 1:diaSemana = "segunda";break;
+                case 2:diaSemana = "terca";break;
+                case 3:diaSemana = "quarta";break;
+                case 4:diaSemana = "quinta";break;
+                case 5:diaSemana = "sexta";break;
+                case 6:diaSemana = "sabado";break;
+                case 7:diaSemana = "domingo";break;
+                default:
+                    alert("Dia escolhido não encontrado (não esqueça de colocar o -feira caso tenha)")
+                    return
+                    break;
+            }
+
+
+            let tarefa =  prompt("Digite a Tarefa");
+
+            let posiDia;
+
+            for(let i = 0; i < semana.length; i++){
+                if (semana[i].dia == diaSemana) posiDia = i; break;
+            }
+
+            semana[posiDia].tarefas.push(tarefa);
+
+            console.log(semana)
+            limpar()
+
+            document.getElementById("menssagem").innerHTML = `<h2>Tarefa adicionada!!</h2>`
+        }
+
+        function limpar(){
+            document.getElementById("menssagem").innerHTML = ` `
+
+            document.getElementById("tarefas").innerHTML = ``
+        
+        }
+
+        function listar(diaSemana){
+            limpar()
+            let posiDia;
+
+            for(let i = 0; i < semana.length; i++){
+                if (semana[i].dia == diaSemana) posiDia = i; break;
+            }
+
+            semana[posiDia].tarefas.forEach(element => {
+                document.getElementById("tarefas").innerHTML = `<li>${element}</li>`
+            });
+        }
+    </script>
+
+</head>
+<body>
+    <h1>Tarefas</h1>
+    <div class="caixa">
+        <div  class="container">
+
+            <div id="menssagem"></div>
+
+            <ol id="tarefas">
+                
+            </ol>
+
+        </div>
+        <div id="ops" class="container">
+
+            <div class="opcoes" onclick="inserir()">Inserir Tarefa</div>
+            <div class="opcoes" onclick="listar('segunda')">Segunda-Feira</div>
+            <div class="opcoes" onclick="listar('terca')">Terça-Feira</div>
+            <div class="opcoes" onclick="listar('quarta')">Quarta-Feira</div>
+            <div class="opcoes" onclick="listar('quinta')">Quinta-Feira</div>
+            <div class="opcoes" onclick="listar('sexta')">Sexta-Feira</div>
+            <div class="opcoes" onclick="listar('sabado')">Sábado</div>
+            <div class="opcoes" onclick="listar('domingo')">Domingo</div>
+
+        </div>
+    </div>
+    
+</body>
+</html>

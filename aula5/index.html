@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align: center;
+        }
+
+        :root{
+            --pink: rgb(0, 0, 0);
+            --azul: rgb(21, 159, 0);
+            --widthUni: 20vw;
+            --heigthUni: 40vh;
+        }
+
+        #big{
+            background-color: var(--pink);
+            border: 1px solid black;
+            margin: auto;
+            width: var(--widthUni);
+            height: auto;
+            padding: calc(var(--widthUni) * 0.02);
+            
+            padding-bottom: 25px;
+        }
+
+        .bolinha{
+            margin: auto;
+            background-color: rgb(255, 255, 255);
+            width: calc(var(--widthUni) * 0.5);
+            height: calc(var(--widthUni) *0.5);
+
+            border-radius: 50%;
+
+            margin-top: 20px;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <h1 id="h1">Semáforo</h1>
+
+    <div id ="big">
+        <div onclick="mudar(0)" class="bolinha" id="red"></div>
+        <div onclick="mudar(1)" class="bolinha" id="amarelo"></div>
+        <div onclick="mudar(2)" class="bolinha" id="verde"></div>
+    </div>
+
+    <script>
+        
+        function whites(){
+            let bolinhas = document.querySelectorAll(".bolinha");
+
+            bolinhas.forEach(b => {b.style.backgroundColor = "rgb(255, 255, 255)";});
+            /*
+                //O comando acima faz o mesmo do código abaixo
+
+                bolinhas[0].style.backgroundColor = "rgb(255, 255, 255)";
+                bolinhas[1].style.backgroundColor = "rgb(255, 255, 255)";
+                bolinhas[2].style.backgroundColor = "rgb(255, 255, 255)";
+            */
+            
+        }
+        
+        function mudar(cor){
+            whites();
+
+            switch (cor){
+                case 0:
+                    document.getElementById("red").style.backgroundColor = "rgb(255, 0, 0)";
+                    break;
+                case 1:
+                    document.getElementById("amarelo").style.backgroundColor = "rgb(255, 251, 0)";
+                    break;
+                case 2:
+                    document.getElementById("verde").style.backgroundColor = "rgb(21, 159, 0)";
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

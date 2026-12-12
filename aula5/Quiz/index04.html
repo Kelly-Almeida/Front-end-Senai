@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <h1>Aula JAVASCRIPT</h1>
+        <h2>Mega quiz</h2>
+    </header>
+
+    <div class="caixa">
+            <h2 class="pergunta" >Qual é aluno preferido do Roger?</h2>
+            <div class="resposta" onclick="validation(2)">Marcus</div>
+            <div class="resposta" onclick="validation(1)">Heitor</div>
+            <div class="resposta" onclick="validation(3)">Nicolas</div>
+            <div class="resposta" onclick="validation(3)">Blessed</div>
+            <div class="resposta" onclick="validation(4)">Constantino</div>
+        </div>
+
+    <script>
+        function validation(value){
+            
+            if (value == 4){
+                let pontos = parseInt(localStorage.getItem("Ponto"));
+
+                localStorage.setItem("Ponto", (pontos + 1))
+            }
+
+            window.location.href = "index05.html";
+        }
+
+    
+
+    </script>
+</body>
+</html>

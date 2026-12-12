@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <h1>Aula JAVASCRIPT</h1>
+        <h2>Mega quiz</h2>
+    </header>
+
+    <div class="caixa">
+            <h2 class="pergunta" >Qual é professor mais pontual do senai?</h2>
+            <div class="resposta" onclick="validation(0)">Orrico</div>
+            <div class="resposta" onclick="validation(1)">Roger</div>
+            <div class="resposta" onclick="validation(2)">Tércio</div>
+            <div class="resposta" onclick="validation(3)">Lucas</div>
+            <div class="resposta" onclick="validation(4)">Todos menos o Rafael</div>
+        </div>
+
+    <script>
+        function validation(value){
+            
+            if (value == 4){
+                localStorage.setItem("Ponto", 1);
+            }else{
+                localStorage.setItem("Ponto", 0);
+            } 
+
+            window.location.href = "index02.html";
+        }
+
+    
+
+    </script>
+</body>
+</html>

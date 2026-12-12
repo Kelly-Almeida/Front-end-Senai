@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body{
+            background-color: rgb(202, 0, 0);
+        }
+        #resultado{
+            background-color: white;
+            margin-top: 20vh;
+            height: 40vh;
+
+            h1{
+                margin-top: 8vh;
+                font-size: 40pt;
+            }
+            p{
+                margin-top: 1vh;
+                font-size: 20pt;
+            }
+
+            h3{
+                margin-top: 30px;
+                font-size: 30pt;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="caixa" id="resultado">
+        <h1>Muito bem!!</h1>
+        <p>Pontuação total:</p>
+        <h3 id="pontos">3/4</h3>
+
+        <script>
+            let pontos = parseInt(localStorage.getItem("Ponto"));
+
+            document.getElementById("pontos").innerText = `${pontos} de 4`
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <script>
+
+        function minhaFuncao(){
+            const div = document.getElementById("minhaDiv")
+            div.after("World") //document.getElementById("minhaDiv").after("World")
+
+        }
+    
+        function minhaFuncao2(){
+            const div = document.getElementById("minhaDiv")
+            const h3 = document.createElement("h3");
+            div.append(h3)
+
+            h3.append("Hello! Este é append no h3")
+        }
+
+        function minhaFuncao3(){
+            const div = document.getElementById("minhaDiv")
+            div.before("Texto antes da Div")
+        }
+
+        function addItem(){
+            const bebida = prompt("Digite sua bebida: ")
+
+            const node = document.createElement("li")
+            const text = document.createTextNode(bebida)
+            node.appendChild(text)
+            document.getElementById("minhaLista").appendChild(node)
+        }
+
+    </script>
+
+</head>
+<body>
+    <h1>Eelemento after(), append(),  before()</h1>
+
+    <div id="minhaDiv">Hello</div>
+
+
+    <p>Clique para inserir uma div:</p>
+
+    <button onclick="minhaFuncao()">AFTER</button>
+    <button onclick="minhaFuncao2()">APPEND</button>
+    <button onclick="minhaFuncao3()">BEFORE</button>
+
+    <h1>Listas</h1>
+
+    <ul id="minhaLista">
+        <li>Café</li>
+        <li>Chá</li>
+    </ul>
+
+    <button onclick="addItem()">Novo Item</button>
+</body>
+</html>

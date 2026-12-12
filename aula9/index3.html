@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<script>
+function getinnerText() {
+  let text = document.getElementById("myP").innerText;
+  document.getElementById("demo").innerText = text;
+}
+function getinnerHTML() {
+  let text = document.getElementById("myP").innerHTML;
+  document.getElementById("demo").innerText = text;
+}
+function gettextContent() {
+  let text = document.getElementById("myP").textContent;
+  document.getElementById("demo").innerText = text;
+}
+</script>
+
+<html>
+<body>
+<h2>As diferenças entre innerText, innerHTML e textContent</h2>
+<p id="myP">   Este elemento tem um espaço extra e contem <span> um span elemento</span>.</p>
+<button onclick="getinnerHTML()">Por innerHTML</button>
+<button onclick="getinnerText()">Por innerText</button>
+<button onclick="gettextContent()">Por textContent</button>
+<pre id="demo"></pre>
+
+
+</body>
+</html>

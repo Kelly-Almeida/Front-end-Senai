@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>JavaScript</title>
+
+  <script>
+    function acao1() {
+      alert('evento onkeydown')
+    }
+    function acao2(event){
+      alert("evento onkeypress voce teclou: "+event.key)
+
+     }
+    function acao3(){
+      alert("evento onkeyup")
+     }
+    function acao4(){
+      alert("Janela Ajustada: largura: "+window.innerWidth)
+      alert("Janela Ajustada: altura: "+window.innerHeight)
+      
+       }
+    function acao5(){
+      alert("Scroll acionado")
+     }
+
+ </script>
+</head>
+<body onresize="acao4()" onscroll="acao5()">
+
+  <label>
+  Nome:   
+  </label>
+  <input onkeydown="acao1()" type="text" ><br><br>
+  <label>
+  Nome:   
+  </label>
+  <input onkeypress="acao2(event)" type="text"><br><br>
+  <label>
+  Nome:   
+  </label>
+   <input onkeyup="acao3()" type="text"><br><br>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align: center;
+        }
+
+        :root{
+            --pink: rgb(255, 41, 187);
+            --azul: rgb(0, 59, 118);
+            --widthUni: 50vw;
+            --heigthUni: 40vh;
+        }
+
+        #big{
+            background-color: var(--pink);
+            border: 1px solid black;
+            margin: auto;
+            width: var(--widthUni);
+            height: auto;
+            padding: calc(var(--widthUni) * 0.02);
+            
+
+        }
+
+        .bolinha{
+            margin: auto;
+            background-color: rgb(255, 255, 255);
+            width: calc(var(--widthUni) * 0.2);
+            height: calc(var(--widthUni) *0.2);
+
+            border-radius: 50%;
+
+            margin-top: 20px;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <h1 id="h1">Eventos</h1>
+
+    <div id ="big">
+        <div onmouseover="mud2()" onmouseout="mud3()" class="bolinha" id="especial01"></div>
+        <div onclick="mud1()" class="bolinha" id="especial"></div>
+        <div onclick="mud1()" class="bolinha" id="especial02"></div>
+    </div>
+
+    <script>
+        function mud1(){
+            document.getElementById("h1").innerText = "Clicou"
+            document.getElementById("especial").style.backgroundColor = "rgb(159, 56, 56)";
+        }
+
+        function mud2(){
+            document.getElementById("h1").innerText = "Passou por cima"
+            document.getElementById("especial01").style.backgroundColor = "rgb(180, 0, 0)";
+        }
+
+        function mud3(){
+            document.getElementById("h1").innerHTML = "Saiu"
+            document.getElementById("especial02").style.backgroundColor = "rgb(24, 180, 185)"
+        }
+    </script>
+</body>
+</html>

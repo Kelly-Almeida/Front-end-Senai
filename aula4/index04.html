@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function exibirArq(id, callSucesso, callErro){
+            if(id){
+                callSucesso("Funções de callback em JS", "Funções de callback são muitas utilizadas..")
+            }else{
+                callErro("Erro ao recuperar os dados")
+            }
+        }
+        var callSucesso = function(titulo, desc){
+            document.write(
+                "<h1>" + titulo + "</h1>" +
+                "<hr/>" + "<p>" + desc + "</p>"
+            )
+        }
+
+        var callErro = function (erro){
+            document.write("<p><b>Erro</br> " + erro + "</p>")
+            switch(erro){
+                case "400":
+                    document
+                    break;
+            }
+        }
+
+        exibirArq(1, callSucesso, callErro)
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busque Brasil</title>
+</head>
+<body onload="carregar()">
+    <h1 id="title">Busque seu CEP</h1>
+
+    <select id="estado" onchange="cidade(this)">
+        <option value="">Selecione o estado</option>
+    </select>
+
+    <select id="cidade">
+        <option value="">Selecione a cidade</option>
+    </select>
+
+    <input type="text" placeholder="logradouro" id="logradouro">
+
+    <button onclick="buscar()">Buscar</button>
+
+    <div id="lista"></div>
+    <script src="script.js"></script>
+</body>
+</html>

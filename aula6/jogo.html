@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #car1{
+            position: absolute;
+
+            transform: translateX(0);
+        }
+    </style>
+
+
+    <script>
+        var valor = 0
+        var valor2 = 0
+        var a = 1.5
+        var exblodiu = false;
+        
+        function andar(event){
+            
+            if(exblodiu) return;
+            
+                
+            if (event.key == 'd'){
+                valor  += 10 * a;
+                document.getElementById("car1").style.transform = `translateX(${valor}%)`
+
+                checkBorder();
+
+                
+            }
+
+            if (event.key == 'a'){
+                valor  -= 10 * a;
+                document.getElementById("car1").style.transform = `translateX(${valor}%)`
+            }
+
+
+        
+        }
+
+
+        function checkBorder(event){
+            let tam = window.innerWidth
+            tam -= 504
+
+            console.log(valor)
+            console.log(tam)
+
+            if (valor >= tam){
+                exblodiu = true
+                document.getElementById("carro").src = "explosao.png"
+            }
+        }
+
+        
+    </script>
+
+</head>
+<body onkeypress="andar(event)"onkeypress="checkBorder(event)">
+    <div id="car1">
+        <img src="carro-esporte.png" id="carro">
+    </div>
+
+
+
+</body>
+</html>

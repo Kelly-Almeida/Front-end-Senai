@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function acao(){
+            alert("Com focus")
+            document.getElementById("id").focus()
+        }
+
+        function acao1(){
+            alert("Perdeu o foco")
+        }
+
+        function acao2(){
+            alert('Mudou de estado')
+        }
+    </script>
+</head>
+<body>
+    <input type="text" onfocus="acao()">
+
+    <input type="text" onblur="acao1()"  id="id">
+
+    <select onchange="acao2()">
+        <option value="">Senai</option>
+        <option value="">Senac</option>
+    </select>
+
+</body>
+</html>

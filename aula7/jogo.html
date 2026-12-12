@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body{
+            background-color: rgb(182, 182, 182);
+        }
+        
+        #car{
+            position: absolute;
+            margin-top: 200px;
+            transform: translateX(0);
+            transition: 0.5s ease-in;
+        }
+
+        #carAzul{
+            position: absolute;
+            margin-top: 300px;
+            transform: translateX(0);
+
+            transition: 0.5s ease-in;
+        }
+
+        #btn{
+            position: absolute;
+            transform: translateX(820px);
+        }
+
+
+        main{
+            position: absolute;
+            z-index: -1;
+
+            margin-top: 50px;
+            width: 8vw;
+            height: 90vh;
+
+            
+            transform: translateX(1680px);
+        
+        }
+
+        .telaVenc h1{
+            font-size: 40pt;
+            color: white;
+            
+        }
+
+        
+        .telaVenc{
+            display: none;
+            background-color: rgb(0, 0, 178);
+            position: absolute;
+
+            width: 500px;
+            height: 300px;
+
+            left: 35%;
+            top: 20%;
+
+            text-align: center;
+            padding-top: 50px;
+
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            border-radius: 10px;
+        }
+
+        .btn{
+            color: white;
+            font-weight: 700;
+            font-size: 15pt;
+            padding: 10px 40px;
+            background-color: red;
+            border: rgb(254, 0, 0) 3px solid;
+            border-radius: 5px;
+
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .btn:hover{
+            transform: scale(1.1);
+        }
+
+        
+    </style>
+
+    <script>
+
+        /*Olhando meu código :b*/
+        var posiVerm = 0;
+        var posiAzul = 0;
+        
+
+        //Sorteando carro que irá andar
+        function rodar() {
+            let num =(Math.random() % 2).toFixed(0);
+
+            //Mandando o carro andar
+            if(num == 0){
+                let carroVerm = document.getElementById("car")
+                mecher(carroVerm, num)
+            }else{
+                let carroAzul = document.getElementById("carAzul")
+                mecher(carroAzul, num)
+            }
+        }
+
+        function mecher(car, num){
+
+            if (num == 0){
+                posiVerm += 100
+                car.style.transform = `translateX(${posiVerm}px)`
+            }else{
+                posiAzul += 100
+                car.style.transform = `translateX(${posiAzul}px)`
+            }
+
+            //Verificando se ouve alguma vitória
+            checkBorder()
+        }
+
+        function checkBorder(){
+            let tam = window.innerWidth - 200
+
+            if (posiVerm >= tam){
+                menufinal("Vermelho venceu")
+            }
+
+            if (posiAzul >= tam){
+                menufinal("Vermelho venceu")
+            }
+        }
+
+        //Aparecendo menu ;>
+        function menufinal(mensagem){
+            document.getElementById("btn").style.display = "none"
+            document.getElementById("telaVenc").style.display = "block"
+            document.getElementById("mes").innerText = mensagem
+        }
+
+        //Resetando para jogar de novo :}
+        function reset(){
+
+            /*Guardando e retornando botão*/
+            document.getElementById("btn").style.display = "block"
+            document.getElementById("telaVenc").style.display = "none"
+
+            /*Reiniciando Carrinhos*/
+            document.getElementById("car").style.transform = `translateX(0px)`
+            posiAzul = 0
+            document.getElementById("carAzul").style.transform = `translateX(0px)`
+            posiVerm = 0
+        }
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js"></script>
+</head>
+<body>
+    <img src="/aula6/carro-esporte.png" id="car">
+    <img src="carro-esporte(2).png" id="carAzul">
+
+    <div class="linhaChegada"></div>
+    
+    
+
+    <button id="btn" class="btn" onclick="rodar()">Rodar</button>
+    
+
+    <div class="telaVenc" id="telaVenc">
+        <h1 id="mes">Vencedor</h1>
+        <button id="btnReset" class="btn" onclick="reset()">Reset</button>
+    </div>
+
+    <main>
+    </main>
+
+    <script src="sketch.js"></script>
+</body>
+</html>

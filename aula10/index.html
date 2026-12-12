@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca CEP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 300px;
+            gap: 8px;
+        }
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2b7a78;
+        }
+    </style>
+
+    <script>
+        async function buscar() {
+            const cepDiv = document.getElementById("cep");
+            const estado = document.getElementById("estado");
+            const cidade = document.getElementById("cidade");
+            const logradouro = document.getElementById("logradouro");
+            const bairro = document.getElementById("bairro");
+
+            if (estado.value.length !== 2) {
+                alert('Escolha um estado!');
+                return;
+            }
+
+            if (cidade.value.trim().length === 0) {
+                alert("Digite o nome de uma cidade!");
+                return;
+            }
+
+            if (logradouro.value.trim().length < 3) {
+                alert("O logradouro precisa ter pelo menos 3 caracteres!");
+                return;
+            }
+
+            try {
+                // EncodeURI para tratar espaços e caracteres especiais na URL
+                const url = encodeURI(`https://viacep.com.br/ws/${estado.value}/${cidade.value.trim()}/${logradouro.value.trim()}/json/`);
+                const resp = await fetch(url);
+                const dados = await resp.json();
+
+                // Se a busca não retornar nenhum item ou der erro
+                if (!dados || dados.length === 0 || dados.erro) {
+                    alert("CEP/Endereço não encontrado!");
+                    limparForm();
+                    return;
+                }
+
+                // Como a API retorna uma lista [], pegamos o primeiro resultado [0]
+                const primeiroResultado = dados[0];
+
+                logradouro.value = primeiroResultado.logradouro;
+                bairro.value = primeiroResultado.bairro;
+                cidade.value = primeiroResultado.localidade; // ViaCEP usa 'localidade'
+                estado.value = primeiroResultado.uf;        // ViaCEP usa 'uf'
+                
+                // Exibe o CEP encontrado na DIV
+                cepDiv.innerHTML = `CEP Encontrado: <strong>${primeiroResultado.cep}</strong>`;
+
+            } catch (erro) {
+                console.error('Erro na requisição: ', erro);
+                alert('Não foi possível buscar o CEP. Verifique os dados ou sua conexão.');
+            }
+        }
+
+        function limparForm() {
+            document.getElementById("logradouro").value = "";
+            document.getElementById("bairro").value = "";
+            document.getElementById("cidade").value = "";
+            document.getElementById("estado").value = "#";
+            document.getElementById("cep").textContent = "";
+        }
+    </script>
+</head>
+<body>
+    <h1>Busca CEP por Endereço</h1>
+    
+    <div class="form-container">
+        <label for="estado">Estado:</label>
+        <select id="estado">
+            <option value="#">Selecione o estado</option>
+            <option value="SP">São Paulo</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="RS">Rio Grande do Sul</option>
+        </select>
+
+        <label for="cidade">Cidade: </label>
+        <input type="text" id="cidade" placeholder="Ex: São Paulo">
+
+        <label for="logradouro">Logradouro: </label>
+        <input type="text" id="logradouro" placeholder="Ex: Paulista">
+
+        <label for="bairro">Bairro: </label>
+        <input type="text" id="bairro">
+
+        <button onclick="buscar()">Buscar</button>
+    </div>
+
+    <div id="cep"></div>
+</body>
+</html>

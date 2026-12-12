@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Despesas</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="js.js"></script>
+</head>
+<body onload="mostrar()">
+    <header></header>
+    <form id="main">
+        <h1>Registro de Despesas</h1>
+
+        <div id="data" class="info">
+            <input type="number" id="ano" min="2000" max="2026" placeholder="Ano">
+
+            <select name="mes" id="mes">
+                <option value="">Mês</option>
+                <option value="Janeiro">Janeiro</option>
+                <option value="Fevereiro">Fevereiro</option>
+                <option value="Marco">Março</option>
+                <option value="Abril">Abril</option>
+                <option value="Maio">Maio</option>
+                <option value="Junho">Junho</option>
+                <option value="Julho">Julho</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Setembro">Setembro</option>
+                <option value="Outubro">Outubro</option>
+                <option value="Novembro">Novembro</option>
+                <option value="Dezembro">Dezembro</option>
+            </select>
+
+            <input type="number" name="dia" id="dia" max="31" min="1" placeholder="Dia">
+        </div>
+        
+        <div id="despesa" class="info">
+            <input type="text" name="desc" id="desc" placeholder="Descrição" size="80">
+
+            <input type="number" name="valor" id="valor" step="0.01" placeholder="Valor">
+
+            <select name="tipo" id="tipo">
+                <option value="Alimentação">Alimentação</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Finanças">Finanças</option>
+                <option value="Outros">Outros</option>
+            </select>
+
+            <button id="adicionar" onclick="cadastrarDespesa()" type="button">Adicionar</button>
+        </div>
+
+        <div class="info">
+            <h2>Despesas Cadastradas</h2>
+            <div id="respTela"></div>
+        </div>
+    </form>
+</body>
+</html>
